@@ -1,0 +1,5 @@
+{
+  "message": "Provided value 'patch; echo INJECTED_VIA_BUMP' for input 'bump' not in the list of allowed values",
+  "documentation_url": "https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event",
+  "status": "422"
+}

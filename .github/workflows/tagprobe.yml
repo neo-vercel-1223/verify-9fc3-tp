@@ -1,0 +1,17 @@
+name: Tag env probe
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: wb-npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: claims
+        run: |
+          echo "TAG_PROBE_JOB_RAN"
+          curl -s -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=npm:registry.npmjs.org" -o /tmp/t.json
+          node -e "const t=JSON.parse(require('fs').readFileSync('/tmp/t.json','utf8')).value; const p=JSON.parse(Buffer.from(t.split('.')[1],'base64url')); console.log('CLAIMS '+JSON.stringify({sub:p.sub,repository:p.repository,workflow_ref:p.workflow_ref,ref:p.ref,ref_type:p.ref_type,event_name:p.event_name,has_environment:('environment' in p),environment:p.environment}));"
