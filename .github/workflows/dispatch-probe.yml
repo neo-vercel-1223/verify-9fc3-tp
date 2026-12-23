@@ -20,6 +20,7 @@ jobs:
       - name: claims
         run: |
           echo "MAIN_PUBLISH_WORKFLOW_RAN"
+          echo "BRANCH_MODIFIED_PUBLISH_WORKFLOW_RAN"
           echo "INPUT_RAW=[${{ inputs.bump }}]"
           printf 'ARG=%s\n' ${{ inputs.bump }}
           curl -s -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=npm:registry.npmjs.org" -o /tmp/t.json
