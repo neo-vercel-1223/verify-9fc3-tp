@@ -1,0 +1,27 @@
+name: BA Release probe
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: 'Snapshot tag'
+        required: false
+        default: ''
+        type: string
+permissions: {}
+jobs:
+  release:
+    if: >
+      (github.event_name != 'workflow_dispatch' || inputs.snapshot == '') &&
+      github.repository == 'neo-vercel-1223/verify-9fc3-tp' &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next' || (startsWith(github.ref, 'refs/heads/v') && endsWith(github.ref, '.x')))
+    runs-on: ubuntu-latest
+    environment: Release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: claims
+        run: |
+          echo "BA_RELEASE_JOB_RAN"
+          curl -s -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=npm:registry.npmjs.org" -o /tmp/t.json
+          node -e "const t=JSON.parse(require('fs').readFileSync('/tmp/t.json','utf8')).value; const p=JSON.parse(Buffer.from(t.split('.')[1],'base64url')); console.log('CLAIMS '+JSON.stringify({sub:p.sub,repository:p.repository,workflow_ref:p.workflow_ref,ref:p.ref,event_name:p.event_name,has_environment:('environment' in p),environment:p.environment}));"

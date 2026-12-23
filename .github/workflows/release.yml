@@ -1,0 +1,18 @@
+name: Release
+on:
+  push:
+    branches:
+      - main
+concurrency:
+  group: ${{ github.workflow }}
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'neo-vercel-1223/verify-9fc3-tp'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Main marker
+        run: echo "SVELTE_STYLE_MAIN_WORKFLOW_RAN"
